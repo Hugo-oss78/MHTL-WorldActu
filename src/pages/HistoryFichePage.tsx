@@ -9,6 +9,7 @@ import { relatedClusters } from '../lib/daily';
 import { useLatest, useLinkStatus } from '../lib/data';
 import { markStudied, toggleToReview, useStore } from '../lib/store';
 import AskPanel from '../components/AskPanel';
+import RelatedIdeas from '../components/RelatedIdeas';
 import QuizRunner from '../components/QuizRunner';
 import SaveButton from '../components/SaveButton';
 import WorldMap from '../components/WorldMap';
@@ -113,6 +114,7 @@ export default function HistoryFichePage() {
         </section>
       )}
 
+      <RelatedIdeas to={`/histoire/fiche/${h.id}`} />
       <AskPanel seed={h.title} />
 
       <section>

@@ -21,7 +21,7 @@ export interface SrsCard {
 
 export interface SavedItem {
   id: string;
-  kind: 'article' | 'dossier' | 'histoire' | 'culture' | 'concept' | 'pays';
+  kind: 'article' | 'dossier' | 'histoire' | 'culture' | 'concept' | 'pays' | 'idee';
   title: string;
   url: string; // lien interne (#/…) ou externe
   at: string;
@@ -32,6 +32,13 @@ export interface AiConfig {
   endpoint: string;
   model: string;
   apiKey: string;
+}
+
+/** Révision d'une idée gardée : boîtes 1 à 5 (1, 3, 7, 14, 30 jours), 6 = acquise. */
+export interface IdeaCardState {
+  box: number;
+  due: string;
+  last: string;
 }
 
 export interface AtlasState {
@@ -49,6 +56,10 @@ export interface AtlasState {
   briefingDone: Record<string, string[]>; // date -> sections terminées
   ai: AiConfig;
   briefView: 'bref' | 'detail';
+  ideaDay: { date: string; ids: string[]; pos: number } | null; // sélection du jour et avancement
+  ideaSeen: Record<string, string>; // idée -> date de dernière lecture
+  ideaMeta: Record<string, { note?: string; folder?: string }>;
+  ideaSrs: Record<string, IdeaCardState>;
 }
 
 const KEY = 'atlas:v1';
@@ -68,6 +79,10 @@ export const DEFAULT_STATE: AtlasState = {
   briefingDone: {},
   ai: { enabled: false, endpoint: 'https://openrouter.ai/api/v1/chat/completions', model: '', apiKey: '' },
   briefView: 'bref',
+  ideaDay: null,
+  ideaSeen: {},
+  ideaMeta: {},
+  ideaSrs: {},
 };
 
 function load(): AtlasState {

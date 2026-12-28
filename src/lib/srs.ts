@@ -5,7 +5,7 @@ import type { QuizQuestion } from './types';
 /** Intervalles (en jours) du système de Leitner : boîte 1 → 1 jour … boîte 5 → 30 jours. */
 export const BOX_INTERVALS = [0, 1, 3, 7, 14, 30];
 
-function addDays(date: string, n: number): string {
+export function addDays(date: string, n: number): string {
   const d = new Date(`${date}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);

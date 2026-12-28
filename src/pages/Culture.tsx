@@ -8,6 +8,7 @@ import { relatedClusters } from '../lib/daily';
 import { useLatest } from '../lib/data';
 import { markStudied, useStore } from '../lib/store';
 import AskPanel from '../components/AskPanel';
+import RelatedIdeas from '../components/RelatedIdeas';
 import QuizRunner from '../components/QuizRunner';
 import SaveButton from '../components/SaveButton';
 import { Card, Empty, ExtLink, PageHeader, Pill, RowLink, Tabs } from '../components/ui';
@@ -91,6 +92,7 @@ export function CultureFichePage() {
           <QuizRunner questions={quiz} mode="practice" />
         </Card>
       )}
+      <RelatedIdeas to={`/culture/fiche/${f.id}`} />
       <AskPanel seed={f.name} />
       <div className="space-y-1 text-sm">
         {f.sources.map((s) => (
@@ -169,6 +171,7 @@ export function ConceptPage() {
           <QuizRunner questions={quiz} mode="practice" />
         </Card>
       )}
+      <RelatedIdeas to={`/culture/concept/${c.id}`} />
       <AskPanel seed={c.term} />
     </article>
   );

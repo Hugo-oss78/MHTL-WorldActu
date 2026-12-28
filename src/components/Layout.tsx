@@ -1,14 +1,15 @@
 import { Suspense, useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { IconBook, IconChart, IconGlobe, IconHome, IconMoon, IconNews, IconSun } from './Icons';
+import { IconBook, IconBulb, IconChart, IconGlobe, IconHome, IconMoon, IconNews, IconSun } from './Icons';
 import { getState, markDay, update, useStore } from '../lib/store';
 
-const NAV = [
+const NAV: { to: string; label: string; short?: string; icon: typeof IconHome; end?: boolean }[] = [
   { to: '/', label: 'Accueil', icon: IconHome, end: true },
   { to: '/actualite', label: 'Actualité', icon: IconNews },
-  { to: '/geopolitique', label: 'Géopolitique', icon: IconGlobe },
+  { to: '/geopolitique', label: 'Géopolitique', short: 'Géopo', icon: IconGlobe },
   { to: '/histoire', label: 'Histoire', icon: IconBook },
-  { to: '/progression', label: 'Progression', icon: IconChart },
+  { to: '/idees', label: 'Idées', icon: IconBulb },
+  { to: '/progression', label: 'Progression', short: 'Progrès', icon: IconChart },
 ];
 
 export function applyTheme(theme: 'system' | 'light' | 'dark') {
@@ -52,13 +53,13 @@ export default function Layout() {
             </svg>
             <span className="font-serif text-xl font-semibold tracking-[0.18em]">ATLAS</span>
           </NavLink>
-          <nav className="ml-4 hidden flex-1 gap-1 md:flex" aria-label="Navigation principale">
+          <nav className="ml-1 hidden flex-1 lg:ml-4 gap-1 md:flex" aria-label="Navigation principale">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `rounded-lg px-3 py-1.5 text-sm ${isActive ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'}`}>
+              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `rounded-lg px-2 py-1.5 lg:px-3 text-sm ${isActive ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'}`}>
                 {n.label}
               </NavLink>
             ))}
-            <NavLink to="/culture" className={({ isActive }) => `rounded-lg px-3 py-1.5 text-sm ${isActive ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'}`}>
+            <NavLink to="/culture" className={({ isActive }) => `rounded-lg px-2 py-1.5 lg:px-3 text-sm ${isActive ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'}`}>
               Culture
             </NavLink>
           </nav>
@@ -75,11 +76,11 @@ export default function Layout() {
       </main>
 
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur md:hidden" aria-label="Navigation principale">
-        <div className="mx-auto grid max-w-lg grid-cols-5">
+        <div className="mx-auto grid max-w-lg grid-cols-6">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `flex flex-col items-center gap-0.5 pt-2 text-[11px] ${isActive ? 'text-accent' : 'text-muted'}`}>
               <n.icon size={22} />
-              <span>{n.label}</span>
+              <span>{n.short ?? n.label}</span>
             </NavLink>
           ))}
         </div>

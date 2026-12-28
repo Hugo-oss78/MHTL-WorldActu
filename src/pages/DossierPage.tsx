@@ -9,6 +9,7 @@ import { useLatest, useLinkStatus } from '../lib/data';
 import { markStudied, toggleToReview, useStore } from '../lib/store';
 import { formatDateTime } from '../lib/format';
 import AskPanel from '../components/AskPanel';
+import RelatedIdeas from '../components/RelatedIdeas';
 import NewsCard from '../components/NewsCard';
 import QuizRunner from '../components/QuizRunner';
 import SaveButton from '../components/SaveButton';
@@ -128,6 +129,7 @@ export default function DossierPage() {
         </section>
       )}
 
+      <RelatedIdeas to={`/geopolitique/dossier/${d.id}`} />
       <AskPanel seed={d.title} />
 
       <section>
