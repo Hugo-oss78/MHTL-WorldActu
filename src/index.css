@@ -71,6 +71,23 @@ body {
   padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
 }
 
+/* Cartes « Idées » : une teinte par thème, passée par --h. */
+.idea-tint {
+  background: oklch(0.925 0.045 var(--h));
+}
+.idea-ink {
+  color: oklch(0.42 0.1 var(--h));
+}
+.dark .idea-tint {
+  background: oklch(0.28 0.045 var(--h));
+}
+.dark .idea-ink {
+  color: oklch(0.83 0.09 var(--h));
+}
+.idea-tint .text-muted {
+  color: color-mix(in oklab, var(--ink) 72%, transparent);
+}
+
 .prose-atlas p {
   line-height: 1.65;
 }

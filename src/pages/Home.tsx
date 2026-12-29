@@ -5,6 +5,7 @@ import { conceptOfDay, dailyQuiz, decryptageOfDay, historyOfDay, parisDate, rela
 import { formatDate, formatDateTime, relativeTime } from '../lib/format';
 import { markBriefingSection, markStudied, update, useStore } from '../lib/store';
 import { dueCards } from '../lib/srs';
+import { DAILY_IDEAS } from '../lib/ideas';
 import { DOSSIER_BY_ID } from '../content/dossiers';
 import { PERIOD_LABELS } from '../content/types';
 import NewsCard from '../components/NewsCard';
@@ -21,6 +22,7 @@ const SECTIONS = [
   { id: 'decryptage', label: 'Décryptage' },
   { id: 'histoire', label: 'Histoire' },
   { id: 'concept', label: 'Concept' },
+  { id: 'idees', label: 'Idées' },
   { id: 'quiz', label: 'Quiz' },
 ];
 
@@ -43,7 +45,12 @@ function DoneButton({ date, section, onDone }: { date: string; section: string; 
 export default function Home() {
   const today = parisDate();
   const { status, latest, run, error } = useLatest();
-  const done = useStore((s) => s.briefingDone[today]) ?? NO_SECTIONS;
+  const sectionsDone = useStore((s) => s.briefingDone[today]) ?? NO_SECTIONS;
+  const ideaDay = useStore((s) => s.ideaDay);
+  const ideaPos = ideaDay?.date === today ? Math.min(ideaDay.pos, DAILY_IDEAS) : 0;
+  const ideaSeen = useStore((s) => s.ideaSeen);
+  const ideasDone = ideaDay?.date === today && ideaDay.ids.every((id) => ideaSeen[id] === today);
+  const done = ideasDone ? [...sectionsDone, 'idees'] : sectionsDone;
   const quizDone = useStore((s) => s.quizDone[today]);
   const view = useStore((s) => s.briefView);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -265,8 +272,23 @@ export default function Home() {
       </section>
 
       {/* Rubrique 5 */}
+      <section id="idees" className="scroll-mt-20">
+        <SectionTitle kicker="Rubrique 5" title="Les idées du jour" right={<Link to="/idees?vue=explorer" className="text-sm text-accent hover:underline">Explorer →</Link>} />
+        <Card>
+          <p className="text-[15px] leading-relaxed">
+            {ideasDone
+              ? 'Vos cinq idées du jour sont lues. De nouvelles vous attendent demain.'
+              : 'Mindset, psychologie, philosophie, sciences, arts, argent : cinq idées courtes pour prendre du recul sur l’actualité.'}
+          </p>
+          <Link to="/idees" className="mt-4 inline-block rounded-lg bg-ink px-4 py-2 text-sm text-paper">
+            {ideasDone ? 'Revoir les idées' : ideaPos > 0 ? `Reprendre (${ideaPos}/${DAILY_IDEAS})` : 'Lire les 5 idées'}
+          </Link>
+        </Card>
+      </section>
+
+      {/* Rubrique 6 */}
       <section id="quiz" className="scroll-mt-20">
-        <SectionTitle kicker="Rubrique 5" title="Le quiz quotidien" right={<Link to="/progression/quiz" className="text-sm text-accent hover:underline">Quiz hebdo et révisions →</Link>} />
+        <SectionTitle kicker="Rubrique 6" title="Le quiz quotidien" right={<Link to="/progression/quiz" className="text-sm text-accent hover:underline">Quiz hebdo et révisions →</Link>} />
         <Card>
           {quizDone ? (
             <div className="text-center">

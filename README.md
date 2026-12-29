@@ -41,6 +41,7 @@ GitHub Actions (toutes les 3 h, gratuit)            GitHub Pages (hébergement s
 - **Géopolitique** : 19 dossiers en 8 parties (situation, histoire, acteurs, intérêts, alliances, rapports de force, scénarios, conséquences pour l'Europe et la France) + chronologie + actualité liée ; ~130 fiches pays (régime, dirigeants, population, économie, forces armées, alliances) **datées et sourcées** (Wikidata, Banque mondiale / SIPRI / IISS).
 - **Histoire** : 28 fiches de l'Antiquité à nos jours, filtres (époque, civilisation, pays, type), chronologie interactive, passerelles vers l'actualité.
 - **Culture générale** : 33 fiches (dirigeants, philosophes, stratèges, économistes, doctrines, institutions, religions, inventions) et 30 concepts.
+- **Idées** : 5 idées par jour (120 cartes originales : mindset, psychologie, philosophie, décision, communication, sciences, arts, argent), parcours thématiques, collection avec notes et dossiers, révision des idées gardées à 1, 3, 7, 14 et 30 jours. Les résultats contestés sont signalés (« À nuancer »). Les cartes sont rédigées à partir de connaissances générales : dix des plus chiffrées ou contestées ont été recoupées sur le web en décembre 2026, les autres non.
 - **Progression** : niveau (Débutant → Expert) calculé **uniquement sur les résultats aux quiz**, tableau de bord, thématiques maîtrisées / à approfondir, révisions espacées (Leitner : 1, 3, 7, 14, 30 jours), quiz hebdomadaire, favoris, articles lus, fiches étudiées, sujets à revoir, historique.
 - **Comprendre davantage** : recherche dans la bibliothèque ATLAS (sans IA) ; IA facultative à connecter soi-même.
 - **Données** : export / import JSON, suppression complète. Mode clair / sombre, taille du texte.
@@ -109,6 +110,7 @@ Si votre dépôt est privé avec un compte GitHub gratuit (GitHub Pages n'est al
 | Dossiers géopolitiques | `src/content/dossiers.ts` |
 | Fiches historiques | `src/content/history.ts` |
 | Concepts / culture générale | `src/content/concepts.ts`, `src/content/culture.ts` |
+| Idées et parcours | `src/content/ideas/` (un fichier par thème, `paths.ts` pour les parcours) |
 | Questions de quiz | `src/content/quiz.ts` (+ génération automatique depuis les fiches) |
 | Fréquence d'actualisation | `.github/workflows/atlas.yml` (`cron`) |
 | Couleurs et typographie | `src/index.css` |

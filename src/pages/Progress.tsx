@@ -3,6 +3,7 @@ import { Link, NavLink, useParams } from 'react-router-dom';
 import { parisDate } from '../lib/daily';
 import { computeLevel, streak, themeStats, THEME_LABELS } from '../lib/levels';
 import { dueCards, weeklyQuestions } from '../lib/srs';
+import { dueIdeaIds } from '../lib/ideas';
 import { exportData, importData, isStorageOk, resetData, toggleSaved, toggleToReview, update, useStore, type SavedItem } from '../lib/store';
 import { formatDateTime } from '../lib/format';
 import QuizRunner from '../components/QuizRunner';
@@ -38,7 +39,7 @@ function ItemList({ items, empty, onRemove }: { items: SavedItem[]; empty: strin
                 <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-accent">{i.title}</a>
               )}
               <div className="text-xs text-muted">
-                {{ article: 'Article', dossier: 'Dossier', histoire: 'Fiche historique', culture: 'Culture générale', concept: 'Concept', pays: 'Fiche pays' }[i.kind]} · {formatDateTime(i.at)}
+                {{ article: 'Article', dossier: 'Dossier', histoire: 'Fiche historique', culture: 'Culture générale', concept: 'Concept', pays: 'Fiche pays', idee: 'Idée' }[i.kind]} · {formatDateTime(i.at)}
               </div>
             </div>
             {onRemove && (
@@ -59,6 +60,7 @@ function Dashboard() {
   const level = computeLevel(s);
   const themes = themeStats(s);
   const due = dueCards(today).length;
+  const dueIdeas = dueIdeaIds(s, today).length;
   const studiedCount = Object.keys(s.studied).length;
   const quizDays = Object.values(s.quizDone);
   const avg = quizDays.length ? quizDays.reduce((a, q) => a + q.score / q.total, 0) / quizDays.length : null;
@@ -110,6 +112,14 @@ function Dashboard() {
         <Link to="/progression/quiz" className="block">
           <Notice tone="warn">
             {due} question{due > 1 ? 's' : ''} à réviser aujourd'hui (répétition espacée). Touchez pour commencer.
+          </Notice>
+        </Link>
+      )}
+
+      {dueIdeas > 0 && (
+        <Link to="/idees/memoire" className="block">
+          <Notice>
+            {dueIdeas} idée{dueIdeas > 1 ? 's' : ''} de votre collection à revoir aujourd'hui.
           </Notice>
         </Link>
       )}
